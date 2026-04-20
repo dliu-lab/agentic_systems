@@ -1,0 +1,58 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+
+# --- uv ---
+# keep uv.lock files tracked (required for reproducibility)
+# but ignore per-venv internals
+.venv/
+venv/
+.python-version
+
+# --- Environment / secrets ---
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+
+# --- Docker ---
+# compose override files may be developer-local
+docker-compose.override.yml
+
+# --- Framework caches ---
+.langgraph/
+.crewai/
+.llamaindex/
+
+# --- Tool caches (shared/tools/_cache.py writes here) ---
+.cache/
+shared/tools/_cache_data/
+
+# --- Eval artefacts: keep committed runs, ignore scratch ---
+eval-results/**/_scratch/
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# --- Node (in case docs tooling needs it later) ---
+node_modules/

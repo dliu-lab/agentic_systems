@@ -1,0 +1,43 @@
+[project]
+name = "agentic-langgraph"
+version = "0.1.0"
+description = "LangGraph reference implementation of the multi-agent research workflow"
+requires-python = ">=3.11"
+
+dependencies = [
+    # Core LangGraph / LangChain
+    "langgraph>=0.2.55",
+    "langchain-core>=0.3.20",
+    "langchain-ollama>=0.2.2",
+    # Optional cloud providers (behind MODEL_PROVIDER)
+    "langchain-openai>=0.2.14",
+    "langchain-anthropic>=0.3.0",
+    "langchain-google-genai>=2.0.6",
+    # Shared infrastructure
+    "langfuse>=2.57.0",
+    "qdrant-client>=1.12.0",
+    "psycopg[binary]>=3.2.3",
+    # Shared utilities already used by shared/tools
+    "httpx>=0.27.2",
+    "pydantic>=2.9.0",
+    # CLI
+    "typer>=0.15.1",
+    "rich>=13.9.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[tool.uv.sources]
+# Workspace root so we can `from shared.providers import ...`
+# The root pyproject.toml declares this folder as a workspace member.

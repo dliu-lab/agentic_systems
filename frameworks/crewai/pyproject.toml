@@ -1,0 +1,37 @@
+[project]
+name = "agentic-crewai"
+version = "0.1.0"
+description = "CrewAI reference implementation of the multi-agent research workflow"
+requires-python = ">=3.11"
+
+dependencies = [
+    # CrewAI core + flow orchestration
+    "crewai>=0.80.0",
+    "crewai-tools>=0.14.0",
+    # LiteLLM is CrewAI's LLM layer — explicit pin so Ollama / OpenAI / Anthropic
+    # all work through one facade.
+    "litellm>=1.55.0",
+    # Shared infrastructure
+    "langfuse>=2.57.0",
+    "qdrant-client>=1.12.0",
+    "psycopg[binary]>=3.2.3",
+    # Shared utilities (httpx used by shared/tools)
+    "httpx>=0.27.2",
+    "pydantic>=2.9.0",
+    # CLI
+    "typer>=0.15.1",
+    "rich>=13.9.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]

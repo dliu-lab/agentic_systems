@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "description": "Canonical research queries benchmarked across every framework. Each run emits report.md + run.json under eval-results/<framework>/<run-id>/ and is scored by shared/evals/judge.py.",
+  "queries": [
+    {
+      "id": "q01-multi-agent-orchestration",
+      "query": "Compare recent approaches to multi-agent orchestration in LLM systems.",
+      "rationale": "Meta-query — agents researching agents. Exercises planning across overlapping subtopics (graph-based vs role-based vs handoff orchestration) and forces the comparison agent to distinguish conceptually similar designs.",
+      "expected_structure": {
+        "min_sources": 6,
+        "min_sections": 3,
+        "must_mention_any_of": ["graph", "handoff", "supervisor", "roles"]
+      }
+    },
+    {
+      "id": "q02-rag-long-documents",
+      "query": "What are the current state-of-the-art techniques for retrieval-augmented generation with long documents?",
+      "rationale": "Heavy on retrieval-centric methods; tests the pipeline's ability to find and compare recent RAG papers with concrete numeric claims (recall@k, context window sizes).",
+      "expected_structure": {
+        "min_sources": 6,
+        "min_sections": 3,
+        "must_mention_any_of": ["chunking", "retrieval", "reranking", "long context"]
+      }
+    },
+    {
+      "id": "q03-reasoning-benchmarks",
+      "query": "How do modern evaluation benchmarks for reasoning in LLMs differ in methodology?",
+      "rationale": "Methodology-comparison shape rather than technique-survey shape. Tests whether the comparison agent can reason about evaluation design, not just list benchmarks.",
+      "expected_structure": {
+        "min_sources": 5,
+        "min_sections": 3,
+        "must_mention_any_of": ["reasoning", "benchmark", "methodology", "evaluation"]
+      }
+    },
+    {
+      "id": "q04-tool-use-open-weight",
+      "query": "Survey recent work on tool use and function calling in open-weight language models.",
+      "rationale": "Directly relevant to what every agentic framework has to solve. Tests whether the pipeline distinguishes native-tool-call models vs prompted-tool-call approaches.",
+      "expected_structure": {
+        "min_sources": 5,
+        "min_sections": 3,
+        "must_mention_any_of": ["function call", "tool use", "open-weight", "JSON mode"]
+      }
+    }
+  ]
+}
